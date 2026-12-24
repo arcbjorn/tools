@@ -18,7 +18,7 @@ This system follows a three-layer architecture:
 ├── scripts/                # Shell scripts (immediately available)
 ├── sources/                # Git submodules for tools needing compilation
 │   ├── gh-activity-graph-sh/  # GitHub activity visualization
-│   ├── arkestra/              # Agent teams orchestrated by Claude (tools agents)
+│   ├── arkestra/              # Agent teams led by Claude or Codex (tools agents)
 │   ├── workflow/              # Workflow automation tools
 │   └── assistants-cli/        # Assistant CLI utilities
 ├── assistants/             # Multi-assistant AI configuration system
@@ -74,14 +74,16 @@ tools new-tool        # Add a new tool repo as a submodule
 ```
 
 ### Agent Teams (arkestra)
-A team of CLI coding agents in tmux, orchestrated by Claude. The lead delegates
-scoped tasks to cheaper specialist agents and integrates their work. See
-`sources/arkestra/README.md` for details.
+A team of CLI coding agents in Rex (or tmux, if Rex is not running), led by Claude
+or Codex. The lead delegates scoped tasks to cheaper specialist agents and
+integrates their work. See `sources/arkestra/README.md` for details.
 
 ```bash
-tools agents                     # default roles: coding arch git
-tools agents arch coding impl logs git   # all roles
+tools agents                     # the whole team, all five roles
+tools agents arch coding git     # only these
 tools agents set <role>          # set a role's harness (CLI) + model
+tools agents ping                # do all logins and models work?
+tools agents status              # what every worker does now
 tools agents stop [--all]        # stop a running team
 ```
 
