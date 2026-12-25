@@ -75,8 +75,8 @@ tools new-tool        # Add a new tool repo as a submodule
 
 ### Agent Teams (arkestra)
 A team of CLI coding agents in Rex (or tmux, if Rex is not running), led by Claude
-or Codex. The lead delegates scoped tasks to cheaper specialist agents and
-integrates their work. See `sources/arkestra/README.md` for details.
+or Codex. The lead delegates scoped tasks to specialist agents and integrates
+their work. See `sources/arkestra/README.md` for details.
 
 ```bash
 tools agents                     # the whole team, all five roles
